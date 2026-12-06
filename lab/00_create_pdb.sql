@@ -1,0 +1,37 @@
+-- ============================================================================
+-- 00_create_pdb.sql
+-- Tao Pluggable Database (PDB) doc lap LAB_PLSQL tren Oracle 21c XE
+-- Chay bang: sqlplus / as sysdba @lab/00_create_pdb.sql <PDB_ADMIN_USER> <PDB_ADMIN_PASS>
+-- ============================================================================
+
+SET ECHO ON
+SET SERVEROUTPUT ON
+WHENEVER SQLERROR EXIT SQL.SQLCODE
+
+DEFINE v_pdb_admin = '&1'
+DEFINE v_pdb_pass  = '&2'
+
+ALTER SESSION SET CONTAINER = CDB$ROOT;
+
+CREATE PLUGGABLE DATABASE LAB_PLSQL
+  ADMIN USER &&v_pdb_admin IDENTIFIED BY "&&v_pdb_pass"
+  ROLES = (DBA)
+  FILE_NAME_CONVERT = (
+    'C:\APP\A\PRODUCT\21C\ORADATA\XE\PDBSEED\',
+    'C:\APP\A\PRODUCT\21C\ORADATA\XE\LAB_PLSQL\'
+  );
+
+ALTER PLUGGABLE DATABASE LAB_PLSQL OPEN READ WRITE;
+ALTER PLUGGABLE DATABASE LAB_PLSQL SAVE STATE;
+
+ALTER SESSION SET CONTAINER = LAB_PLSQL;
+
+-- Tao tablespace USERS rieng cho PDB Lab (giong XEPDB1)
+CREATE TABLESPACE USERS
+  DATAFILE 'C:\APP\A\PRODUCT\21C\ORADATA\XE\LAB_PLSQL\USERS01.DBF'
+  SIZE 50M AUTOEXTEND ON NEXT 10M MAXSIZE 500M;
+
+ALTER DATABASE DEFAULT TABLESPACE USERS;
+
+SHOW PDBS;
+EXIT;

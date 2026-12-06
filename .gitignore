@@ -1,0 +1,14 @@
+# Environment & Secrets
+.env
+
+# Python / uv
+.venv/
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Temp / Build outputs
+*.tmp
+~$*.docx
+lab/output/*.log
